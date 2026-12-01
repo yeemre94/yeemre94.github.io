@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emre Yılmaz Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Emre Yılmaz: data work in SQL, Python, Tableau and Power BI. Projects from GitHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: the page reads like a query. The hero is a SQL editor whose result row is the candidate; below it, filterable "result sets" of projects, a requirement checklist, and contact. */
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --ink: #0f2233;
+  --muted: #5a6b7b;
+  --line: #d3dce5;
+  --accent: #2b59c3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3eafa;
+  --mint: #c9eedd;
+  --mint-ink: #145c3c;
+  --amber-soft: #fbecd0;
+  --amber-ink: #7a4d07;
+  --editor: #14273a;
+  --editor-ink: #dbe6f1;
+  --editor-muted: #7f95ab;
+  --kw: #8fb4ff;
+  --str: #9fe3c1;
+  --num: #ffc97a;
+  --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --f-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1622; --surface: #13202e; --ink: #e5edf5; --muted: #95a7b9; --line: #263749;
+    --accent: #7ea2ff; --accent-ink: #0c1622; --accent-soft: #1b2b48; --mint: #173a2c; --mint-ink: #8fe0b8;
+    --amber-soft: #392a12; --amber-ink: #f3c477; --editor: #08111b; --editor-ink: #dbe6f1; --editor-muted: #6f86a0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1622; --surface: #13202e; --ink: #e5edf5; --muted: #95a7b9; --line: #263749;
+  --accent: #7ea2ff; --accent-ink: #0c1622; --accent-soft: #1b2b48; --mint: #173a2c; --mint-ink: #8fe0b8;
+  --amber-soft: #392a12; --amber-ink: #f3c477; --editor: #08111b; --editor-ink: #dbe6f1; --editor-muted: #6f86a0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16.5px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.1; text-wrap: balance; }
+p { margin: 0; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 1080px; margin: 0 auto; }
+
+/* Nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .inner { display: flex; align-items: center; gap: 16px; padding-block: 12px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--f-mono); font-size: 0.78rem; font-weight: 700; }
+.nav-links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.nav-links a:hover, .nav-links a.on { color: var(--ink); background: var(--surface); }
+.icon-btn { flex: none; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* Hero */
+.hero .inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-block: 64px 56px; }
+.hero-copy { display: grid; gap: 22px; min-width: 0; }
+.status { display: inline-flex; align-items: center; gap: 8px; width: fit-content; background: var(--mint); color: var(--mint-ink); font-weight: 600; font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); font-weight: 800; letter-spacing: -0.035em; }
+.hero h1 span { color: var(--accent); }
+.hero .lede { font-size: 1.15rem; color: var(--muted); max-width: 52ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn svg { width: 16px; height: 16px; }
+
+/* Editor */
+.editor { background: var(--editor); color: var(--editor-ink); border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 48px -24px rgba(15, 34, 51, 0.45); min-width: 0; }
+.editor-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: var(--f-mono); font-size: 0.75rem; color: var(--editor-muted); }
+.editor-bar b { width: 10px; height: 10px; border-radius: 50%; background: #2f4358; }
+.editor-bar span { margin-left: 8px; }
+.run { margin-left: auto; background: #2f4358; color: var(--editor-ink); border: 0; font-family: var(--f-mono); font-size: 0.72rem; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+.run:hover { background: #3d5670; }
+.editor pre { margin: 0; padding: 18px 20px; font-family: var(--f-mono); font-size: 0.84rem; line-height: 1.7; overflow-x: auto; }
+.kw { color: var(--kw); } .str { color: var(--str); } .num { color: var(--num); } .cm { color: var(--editor-muted); }
+.result { border-top: 1px solid rgba(255,255,255,0.08); padding: 14px 20px 18px; display: grid; gap: 10px; }
+.result-meta { font-family: var(--f-mono); font-size: 0.72rem; color: var(--editor-muted); }
+.result-meta em { color: var(--str); font-style: normal; }
+.rows { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-family: var(--f-mono); font-size: 0.8rem; }
+.rows dt { color: var(--editor-muted); }
+.rows dd { margin: 0; min-width: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .result.flash { animation: flash .7s ease; }
+  @keyframes flash { from { background: rgba(159, 227, 193, 0.16); } to { background: transparent; } }
+}
+
+/* Quick stats */
+.stats .inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.stat { background: var(--surface); padding: 18px 20px; display: grid; gap: 2px; }
+.stat strong { font-family: var(--f-display); font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 0.88rem; }
+
+/* Sections */
+section.block .inner { padding-block: 72px 0; display: grid; gap: 28px; }
+.shead { display: grid; gap: 10px; max-width: 64ch; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.04em; }
+.shead h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; }
+.shead p { color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: inherit; font-size: 0.9rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.chip .count { font-family: var(--f-mono); font-size: 0.72rem; opacity: 0.75; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.filter-note { font-size: 0.88rem; color: var(--muted); }
+
+/* Project cards */
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.proj.feature { grid-column: 1 / -1; grid-template-columns: 1.1fr 1fr; gap: 14px 32px; }
+.proj.feature > .proj-main { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.proj.feature > .proj-aside { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.proj-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.kind { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
+.proj h3 { font-size: 1.3rem; font-weight: 700; }
+.proj.feature h3 { font-size: 1.6rem; }
+.proj p { color: var(--muted); }
+.relevance { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; color: var(--ink); }
+.relevance svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.78rem; font-weight: 500; padding: 3px 9px; border-radius: 6px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+.proj-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-weight: 600; font-size: 0.92rem; }
+.proj-links a { text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.proj-links a:hover { text-decoration: underline; }
+.proj-links svg { width: 15px; height: 15px; }
+details { border-top: 1px solid var(--line); padding-top: 12px; }
+summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; list-style: none; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font-family: var(--f-mono); width: 20px; height: 20px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-size: 0.85rem; }
+details[open] summary::before { content: "−"; }
+.detail-body { padding-top: 12px; display: grid; gap: 12px; font-size: 0.93rem; }
+.detail-body ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 0.74rem; }
+.flow span { padding: 4px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); }
+.flow span.end { background: var(--mint); color: var(--mint-ink); border-color: transparent; }
+.flow i { color: var(--muted); font-style: normal; }
+.scroll { overflow-x: auto; }
+.data { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.data th, .data td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.data th { font-weight: 600; color: var(--muted); font-size: 0.75rem; }
+.data .n { text-align: right; font-family: var(--f-mono); }
+.data tbody tr:first-child td { background: var(--mint); color: var(--mint-ink); font-weight: 600; }
+.caption { font-size: 0.8rem; color: var(--muted); }
+.code { background: var(--editor); color: var(--editor-ink); border-radius: 10px; margin: 0; padding: 14px 16px; font-family: var(--f-mono); font-size: 0.76rem; line-height: 1.6; overflow-x: auto; }
+[data-cats].is-hidden { display: none; }
+
+/* Checklist */
+.checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.check { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-content: start; }
+.check .mark { grid-row: span 2; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--mint); color: var(--mint-ink); }
+.check.learning .mark { background: var(--amber-soft); color: var(--amber-ink); }
+.check .mark svg { width: 16px; height: 16px; }
+.check h3 { font-family: var(--f-body); font-size: 1rem; font-weight: 700; }
+.check p { font-size: 0.9rem; color: var(--muted); }
+.check a { font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.legend i { width: 12px; height: 12px; border-radius: 4px; background: var(--mint); }
+.legend i.l { background: var(--amber-soft); }
+
+/* Toolkit */
+.tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tool { padding: 18px 20px; border-radius: var(--radius); border: 1px dashed var(--line); display: grid; gap: 10px; align-content: start; }
+.tool h3 { font-family: var(--f-body); font-size: 0.98rem; font-weight: 700; }
+
+/* Contact */
+.contact .inner { padding-block: 72px 64px; }
+.contact-card { background: var(--accent); color: var(--accent-ink); border-radius: calc(var(--radius) + 6px); padding: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
+.contact-card h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+.contact-card p { opacity: 0.9; margin-top: 10px; max-width: 46ch; }
+.contact-actions { display: grid; gap: 10px; }
+.email-row { display: flex; align-items: center; gap: 8px; background: color-mix(in srgb, var(--accent-ink) 14%, transparent); border-radius: 12px; padding: 8px 8px 8px 14px; min-width: 0; }
+.email-row code { flex: 1; min-width: 0; overflow-wrap: anywhere; user-select: all; font-size: 0.9rem; }
+.copy { flex: none; background: var(--accent-ink); color: var(--accent); border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 700; font-family: inherit; cursor: pointer; }
+.contact .btn { background: transparent; color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent); justify-content: center; }
+.foot { text-align: center; color: var(--muted); font-size: 0.82rem; padding-top: 28px; }
+
+@media (max-width: 860px) {
+  .hero .inner { grid-template-columns: 1fr; gap: 36px; padding-block: 40px; }
+  .projects, .checks { grid-template-columns: 1fr; }
+  .proj.feature { grid-template-columns: 1fr; }
+  .tool-grid { grid-template-columns: 1fr 1fr; }
+  .stats .inner { grid-template-columns: 1fr 1fr; }
+  .contact-card { grid-template-columns: 1fr; padding: 28px; }
+}
+@media (max-width: 520px) {
+  .tool-grid { grid-template-columns: 1fr; }
+  .nav-links a:not(.keep) { display: none; }
+  .proj { padding: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .chip, .proj { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .proj:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+}
+
+/* Private / learning markers */
+.private, .learning-pill { font-family: var(--f-mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.private { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.learning-pill { background: var(--amber-soft); color: var(--amber-ink); }
+.muted-note { color: var(--muted); font-weight: 500; }
+.facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.facts div { background: var(--bg); padding: 16px; display: grid; gap: 2px; }
+.facts dt { font-size: 0.8rem; color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--f-display); font-size: 1.5rem; font-weight: 700; }
+.learning-tool { border-color: color-mix(in srgb, var(--amber-ink) 40%, var(--line)); }
+
+/* Dashboards */
+.dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.dash { display: grid; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); }
+.dash img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 425; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); background: var(--bg); }
+.dash-body { padding: 18px 20px 20px; display: grid; gap: 8px; }
+.dash h3 { font-size: 1.15rem; }
+.dash p { color: var(--muted); font-size: 0.92rem; }
+.dash:hover h3 { color: var(--accent); }
+.dash-pair { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.dash.text .dash-body { height: 100%; align-content: start; }
+.dash .open { display: inline-flex; gap: 6px; align-items: center; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+.dash .open svg { width: 15px; height: 15px; }
+.tool-badge { width: fit-content; font-family: var(--f-mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.tool-badge.pbi { background: var(--amber-soft); color: var(--amber-ink); }
+@media (max-width: 860px) { .dash-grid, .dash-pair { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) { .dash { transition: border-color .15s ease, transform .15s ease; } .dash:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-learn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+</svg>
+
+<nav class="nav gutter" aria-label="Sections">
+  <div class="inner">
+    <a class="brand" href="#top"><span class="brand-mark">EY</span>Emre Yılmaz</a>
+    <div class="nav-links">
+      <a href="#projects" class="keep">Projects</a>
+      <a href="#dashboards">Dashboards</a>
+      <a href="#fit">Role fit</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#contact" class="keep">Contact</a>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme"><svg><use href="#i-moon"/></svg></button>
+  </div>
+</nav>
+
+<header class="hero gutter" id="top">
+  <div class="inner">
+    <div class="hero-copy">
+      <span class="status"><i></i>Applying: Analytics Engineer, Protect &amp; Support</span>
+      <h1>I turn messy data into tables <span>people can trust.</span></h1>
+      <p class="lede">I'm Emre, a data practitioner in Amsterdam moving into analytics engineering. I scrape and clean raw sources, shape them with SQL and Python, check the numbers, and turn them into dashboards in Tableau and Power BI.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/yeemre94" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+      </div>
+    </div>
+
+    <div class="editor" aria-label="A SQL query that describes me">
+      <div class="editor-bar"><b></b><b></b><b></b><span>queries/find_candidate.sql</span><button class="run" id="run" type="button">▶ Run</button></div>
+<pre><span class="kw">select</span>
+    name,
+    based_in,
+    strongest_tools,
+    learning_now,
+    favourite_problem
+<span class="kw">from</span> candidates
+<span class="kw">where</span> github = <span class="str">'yeemre94'</span>
+  <span class="kw">and</span> checks_data_before_trusting_it
+<span class="cm">-- grain: one row per candidate</span></pre>
+      <div class="result" id="result" aria-live="polite">
+        <div class="result-meta" id="resultMeta"><em>✓ 1 row</em> · tests passed: unique, not_null</div>
+        <dl class="rows">
+          <dt>name</dt><dd>Emre Yılmaz</dd>
+          <dt>based_in</dt><dd>Amsterdam, NL</dd>
+          <dt>strongest_tools</dt><dd>SQL · Python · Tableau · Power BI</dd>
+          <dt>learning_now</dt><dd>dbt · BigQuery</dd>
+          <dt>favourite_problem</dt><dd>finding the number that looks off</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats gutter" aria-label="At a glance">
+  <div class="inner">
+    <div class="stat"><strong>14</strong><span>public repositories</span></div>
+    <div class="stat"><strong>3</strong><span>open datasets joined for the EV analysis</span></div>
+    <div class="stat"><strong>5</strong><span>live dashboards in Tableau and Power BI</span></div>
+    <div class="stat"><strong>1</strong><span>image model for prohibited items</span></div>
+  </div>
+</div>
+
+<section class="block gutter" id="projects" aria-labelledby="projects-h">
+  <div class="inner">
+    <div class="shead">
+      <span class="eyebrow">select * from projects</span>
+      <h2 id="projects-h">Projects</h2>
+      <p>Filter by the kind of work you care about. Open "How it works" on any project for the details.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
+      <button class="chip" type="button" data-filter="modelling" aria-pressed="false">Data modelling <span class="count"></span></button>
+      <button class="chip" type="button" data-filter="quality" aria-pressed="false">Data quality <span class="count"></span></button>
+      <button class="chip" type="button" data-filter="trust" aria-pressed="false">Trust &amp; safety <span class="count"></span></button>
+      <button class="chip" type="button" data-filter="ml" aria-pressed="false">ML features <span class="count"></span></button>
+      <button class="chip" type="button" data-filter="bi" aria-pressed="false">BI &amp; reporting <span class="count"></span></button>
+      <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI &amp; agents <span class="count"></span></button>
+    </div>
+    <p class="filter-note" id="filterNote" aria-live="polite">Showing all projects.</p>
+
+    <div class="projects">
+
+      <article class="proj feature" data-cats="quality modelling">
+        <div class="proj-main">
+          <div class="proj-top"><span class="kind">geospatial analysis · Python</span></div>
+          <h3>Where Amsterdam needs its next EV chargers</h3>
+          <p>I joined neighbourhood boundaries, CBS population figures and 673 existing chargers to find dense areas more than 250 m from a charger, then ranked 10 new locations with a formula anyone can check.</p>
+          <div class="relevance"><svg><use href="#i-target"/></svg><span><strong>Why it matters for this role:</strong> I caught that the city's GeoJSON stores coordinates as <code>[lat, lon]</code>, fixed it in code, and documented the 1 of 518 neighbourhoods with no population match instead of hiding it.</span></div>
+          <div class="tags"><span class="tag">GeoPandas</span><span class="tag">Shapely</span><span class="tag">Folium</span><span class="tag">open data</span></div>
+          <div class="proj-links"><a href="https://github.com/yeemre94/adam_optimal_ev_laad_locaties" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Repository<svg><use href="#i-arrow"/></svg></a></div>
+          <details>
+            <summary>How it works</summary>
+            <div class="detail-body">
+              <div class="flow"><span>raw files</span><i>→</i><span>clean &amp; fix coordinates</span><i>→</i><span>250 m buffers</span><i>→</i><span>score candidates</span><i>→</i><span class="end">top 10</span></div>
+              <ul>
+                <li>Buffers are computed in a metric projection (EPSG:28992, RD New) so 250 m really is 250 m.</li>
+                <li>A priority neighbourhood has density above the median and at least 35% of its area uncovered.</li>
+                <li>Score = 0.45 × density + 0.35 × distance to the nearest charger + 0.20 × uncovered share. Candidates within 300 m of a chosen site are dropped.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div class="proj-aside">
+          <div class="scroll">
+            <table class="data">
+              <thead><tr><th>Neighbourhood</th><th class="n">Residents/km²</th><th class="n">To charger</th><th class="n">Score</th></tr></thead>
+              <tbody>
+                <tr><td>Spaarndammerbuurt-Midden</td><td class="n">24,950</td><td class="n">572 m</td><td class="n">66.3</td></tr>
+                <tr><td>Hercules Seghersbuurt</td><td class="n">30,048</td><td class="n">341 m</td><td class="n">59.8</td></tr>
+                <tr><td>Mercatorpark</td><td class="n">29,043</td><td class="n">325 m</td><td class="n">58.4</td></tr>
+                <tr><td>Banne-Noordoost</td><td class="n">7,802</td><td class="n">1,192 m</td><td class="n">57.0</td></tr>
+                <tr><td>Reimerswaal</td><td class="n">13,972</td><td class="n">879 m</td><td class="n">57.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">Top 5 of 10 recommended locations, from the project's output file.</p>
+        </div>
+      </article>
+
+      <article class="proj feature" data-cats="quality modelling ai">
+        <div class="proj-main">
+          <div class="proj-top"><span class="kind">Python · FastAPI · SQLite · AI agents</span><span class="private">private repo</span></div>
+          <h3>A job-application assistant that cites its sources</h3>
+          <p>A backend I built for my own job search. It reads vacancies, scores the fit against my profile, and drafts CVs and cover letters. The rule throughout: every generated claim must point to a verified fact in the database, and code checks it before anything leaves the system.</p>
+          <div class="relevance"><svg><use href="#i-target"/></svg><span><strong>Why it matters for this role:</strong> it is the same problem as building data that people and AI agents can use with confidence. Unverified data never reaches the model, and every output can be traced back to its source row.</span></div>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">SQLite</span><span class="tag">pytest</span><span class="tag">LLM agents</span></div>
+          <div class="proj-links"><span class="muted-note">Code available on request.</span></div>
+          <details>
+            <summary>How it works</summary>
+            <div class="detail-body">
+              <div class="flow"><span>vacancy page</span><i>→</i><span>still open?</span><i>→</i><span>fit score</span><i>→</i><span>draft with citations</span><i>→</i><span>rule-based validation</span><i>→</i><span class="end">human approval</span></div>
+              <ul>
+                <li>Schema changes go only through Alembic migrations, and a test fails if the models and migrations drift apart.</li>
+                <li>A deterministic validator checks every citation, number and skill without an LLM. Each draft ends as valid, needs review or invalid.</li>
+                <li>Before anything is generated, the vacancy page is fetched live to confirm it is still open.</li>
+                <li>A background task queue with retries, and 149 automated tests that run without network access.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div class="proj-aside">
+          <dl class="facts">
+            <div><dt>Tests</dt><dd>149</dd></div>
+            <div><dt>Specialised agents</dt><dd>8</dd></div>
+            <div><dt>Claims without evidence</dt><dd>0 allowed</dd></div>
+            <div><dt>Final say</dt><dd>Always mine</dd></div>
+          </dl>
+          <p class="caption">From the repository's README and test suite.</p>
+        </div>
+      </article>
+
+      <article class="proj" data-cats="trust ml">
+        <div class="proj-top"><span class="kind">computer vision</span></div>
+        <h3>Detecting prohibited items in photos</h3>
+        <p>I fine-tuned a YOLOv8n model to find firearms in images, from labelled data through training, evaluation and batch or webcam inference.</p>
+        <div class="relevance"><svg><use href="#i-target"/></svg><span>A detector like this can flag listings that break the rules before a person reviews them.</span></div>
+        <div class="tags"><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">Python</span></div>
+        <div class="proj-links"><a href="https://github.com/yeemre94/yolov8n_object_detection" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Repository<svg><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="proj" data-cats="bi quality">
+        <div class="proj-top"><span class="kind">scraping → Power BI</span></div>
+        <h3>Quality of life in 250+ cities</h3>
+        <p>I scraped Numbeo's rankings, cleaned and validated them, and built a Power BI dashboard with DAX that compares safety, cost of living, healthcare and housing.</p>
+        <div class="relevance"><svg><use href="#i-chart"/></svg><span>One person owning the whole path from raw web page to dashboard.</span></div>
+        <div class="tags"><span class="tag">BeautifulSoup</span><span class="tag">Pandas</span><span class="tag">Power BI</span><span class="tag">DAX</span></div>
+        <div class="proj-links">
+          <a href="https://app.powerbi.com/view?r=eyJrIjoiNDJmNDI2YWQtYTM3MS00MmFkLWIyZmUtOTljMDRjODY3MDBlIiwidCI6IjRmZWE5MWY4LTM4Y2UtNDRiNS1iZTliLTMxMjY2MmY2N2MwNSIsImMiOjl9" target="_blank" rel="noopener">Live dashboard<svg><use href="#i-arrow"/></svg></a>
+          <a href="https://github.com/yeemre94/Numbeo-Data-Scraper" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Scraper</a>
+        </div>
+      </article>
+
+      <article class="proj" data-cats="ml modelling">
+        <div class="proj-top"><span class="kind">forecasting</span></div>
+        <h3>Predicting unplanned power outages</h3>
+        <p>For Gediz, a Turkish electricity distributor, I joined planned outages, hourly weather and public holidays per district and day to predict unplanned outages.</p>
+        <div class="relevance"><svg><use href="#i-target"/></svg><span>Building ML features on a clear district-by-date grain, as Data Scientists need.</span></div>
+        <div class="tags"><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">feature engineering</span></div>
+        <div class="proj-links"><a href="https://github.com/yeemre94/mlprojects/blob/main/Gediz_2.ipynb" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Notebook<svg><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="proj" data-cats="trust ml">
+        <div class="proj-top"><span class="kind">NLP · Streamlit</span></div>
+        <h3>Product review sentiment analyser</h3>
+        <p>A Streamlit app that scrapes product reviews with Selenium, cleans the text with NLTK and scores sentiment with VADER.</p>
+        <div class="relevance"><svg><use href="#i-target"/></svg><span>Turning member feedback into a signal a trust team can monitor.</span></div>
+        <div class="tags"><span class="tag">Selenium</span><span class="tag">NLTK</span><span class="tag">Streamlit</span></div>
+        <div class="proj-links"><a href="https://github.com/yeemre94/web_scrapping" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Repository<svg><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="proj" data-cats="ml">
+        <div class="proj-top"><span class="kind">regression</span></div>
+        <h3>Used-car prices from listings</h3>
+        <p>Price models for AutoScout24 listings with linear, Ridge, Lasso and Elastic-Net regression, tuned with cross-validation.</p>
+        <div class="tags"><span class="tag">scikit-learn</span><span class="tag">cross-validation</span></div>
+        <div class="proj-links"><a href="https://github.com/yeemre94/mlprojects/blob/main/Auto_Scout_Linear_Regression_Project.ipynb" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Notebook<svg><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="proj" data-cats="modelling">
+        <div class="proj-top"><span class="kind">dbt · SQL</span><span class="learning-pill">learning project</span></div>
+        <h3>Exploring dbt</h3>
+        <p>I'm teaching myself dbt with dbt Labs' Jaffle Shop sample project: how staging and mart models fit together, how <code>ref()</code> builds the lineage, and how tests and CI catch problems. I haven't used dbt at work yet.</p>
+        <div class="tags"><span class="tag">dbt</span><span class="tag">SQL</span></div>
+        <div class="proj-links"><a href="https://github.com/yeemre94/dbt_ecommerce" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Repository<svg><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="proj" data-cats="ai">
+        <div class="proj-top"><span class="kind">AI agents</span></div>
+        <h3>Dutch language coaching agents</h3>
+        <p>Four agents for vocabulary, grammar, interview practice and weekly planning, built with GPT-4o-mini, Agno and Streamlit.</p>
+        <div class="relevance"><svg><use href="#i-target"/></svg><span>Hands-on with the AI agents that will also read the team's models.</span></div>
+        <div class="tags"><span class="tag">OpenAI API</span><span class="tag">Agno</span><span class="tag">Streamlit</span></div>
+        <div class="proj-links"><a href="https://github.com/yeemre94/dutch-language-agents" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Repository<svg><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+    </div>
+
+    <p class="filter-note">Also on GitHub: <a href="https://github.com/yeemre94/CNN_Malaria_Project" target="_blank" rel="noopener">malaria cell classifier</a>, <a href="https://github.com/yeemre94/CNN-mnist-digit-recognition" target="_blank" rel="noopener">MNIST digit CNN</a>, <a href="https://github.com/yeemre94/bundle_image_creater" target="_blank" rel="noopener">marketplace bundle image tool</a>.</p>
+  </div>
+</section>
+
+<section class="block gutter" id="dashboards" aria-labelledby="dash-h">
+  <div class="inner">
+    <div class="shead">
+      <span class="eyebrow">select * from dashboards</span>
+      <h2 id="dash-h">Dashboards</h2>
+      <p>Interactive dashboards on Tableau Public and Power BI. Click any of them to open the live version.</p>
+    </div>
+    <div class="dash-grid">
+      <a class="dash" href="https://public.tableau.com/app/profile/emre.yilmaz4536/viz/HR_17303863665760/HRSummary" target="_blank" rel="noopener">
+        <img src="img/hr.jpg" alt="HR dashboard: active employees, hires and terminations by department, demographics and salary by role" width="720" height="425">
+        <div class="dash-body"><span class="tool-badge">Tableau</span><h3>HR workforce overview</h3><p>Hires, terminations and active headcount by department and location, with demographics and salary by education, age and role.</p></div>
+      </a>
+      <a class="dash" href="https://public.tableau.com/app/profile/emre.yilmaz4536/viz/Super_Store_KPI_17266096674280/SalesDasboard" target="_blank" rel="noopener">
+        <img src="img/sales.jpg" alt="Sales dashboard: total sales, profit and quantity versus the previous year, profit by sub-category and weekly trends" width="720" height="419">
+        <div class="dash-body"><span class="tool-badge">Tableau</span><h3>Superstore sales KPIs</h3><p>Sales, profit and quantity against the previous year, the best and worst months highlighted, and loss-making sub-categories flagged.</p></div>
+      </a>
+      <a class="dash" href="https://public.tableau.com/app/profile/emre.yilmaz4536/viz/Rotten_Tomatoes_ds4_17187177086730/Dashboard1" target="_blank" rel="noopener">
+        <img src="img/rt.jpg" alt="Rotten Tomatoes dashboard: top movies, tomatometer status, ratings and audience scores over time" width="720" height="444">
+        <div class="dash-body"><span class="tool-badge">Tableau</span><h3>Rotten Tomatoes movie ratings</h3><p>Tomatometer status, content ratings, top films and how audience and critic scores moved over the years.</p></div>
+      </a>
+      <div class="dash-pair">
+        <a class="dash text" href="https://app.powerbi.com/view?r=eyJrIjoiNDJmNDI2YWQtYTM3MS00MmFkLWIyZmUtOTljMDRjODY3MDBlIiwidCI6IjRmZWE5MWY4LTM4Y2UtNDRiNS1iZTliLTMxMjY2MmY2N2MwNSIsImMiOjl9" target="_blank" rel="noopener">
+          <div class="dash-body"><span class="tool-badge pbi">Power BI</span><h3>Quality of life in 250+ cities</h3><p>Built on data I scraped from Numbeo. Compares safety, cost of living, healthcare and housing with DAX measures.</p><span class="open">Open dashboard<svg><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="dash text" href="https://app.powerbi.com/view?r=eyJrIjoiMjI3YjYyZGItZGIzZS00ZGNiLTg5M2QtYjUzZGU5YWFmN2Y5IiwidCI6IjRmZWE5MWY4LTM4Y2UtNDRiNS1iZTliLTMxMjY2MmY2N2MwNSIsImMiOjl9" target="_blank" rel="noopener">
+          <div class="dash-body"><span class="tool-badge pbi">Power BI</span><h3>Amazon Prime Video catalogue</h3><p>9,655 titles by genre, rating, country and release year, prepared in Power Query.</p><span class="open">Open dashboard<svg><use href="#i-arrow"/></svg></span></div>
+        </a>
+      </div>
+    </div>
+    <p class="filter-note">All Tableau work: <a href="https://public.tableau.com/app/profile/emre.yilmaz4536/vizzes" target="_blank" rel="noopener">public.tableau.com/app/profile/emre.yilmaz4536</a></p>
+  </div>
+</section>
+
+<section class="block gutter" id="fit" aria-labelledby="fit-h">
+  <div class="inner">
+    <div class="shead">
+      <span class="eyebrow">check role_requirements</span>
+      <h2 id="fit-h">How I match the role</h2>
+      <p>Each requirement from the job description, with the project that shows it. Where I'm still learning, I say so.</p>
+    </div>
+    <div class="legend"><span><i></i>Shown in my work</span><span><i class="l"></i>Learning now</span></div>
+    <div class="checks">
+      <div class="check"><span class="mark"><svg><use href="#i-check"/></svg></span><h3>Cares about data quality</h3><p>The coordinate fix and documented unmatched neighbourhood in the EV analysis, and rule-based validation of every output in the job-application assistant.</p></div>
+      <div class="check"><span class="mark"><svg><use href="#i-check"/></svg></span><h3>Data people and AI agents can trust</h3><p>In my job-application assistant, every AI-generated claim must cite a verified source row before it is accepted.</p></div>
+      <div class="check"><span class="mark"><svg><use href="#i-check"/></svg></span><h3>Interest in trust and online safety</h3><p>Prohibited-item detection with YOLOv8 and review sentiment analysis.</p></div>
+      <div class="check"><span class="mark"><svg><use href="#i-check"/></svg></span><h3>Features for ML models</h3><p>Weather and holiday features for outage prediction; tuned regression on car listings.</p></div>
+      <div class="check"><span class="mark"><svg><use href="#i-check"/></svg></span><h3>Reporting people actually use</h3><p>Five live dashboards in Tableau and Power BI, from HR headcount to sales KPIs.</p></div>
+      <div class="check"><span class="mark"><svg><use href="#i-check"/></svg></span><h3>Git, tests and clear writing</h3><p>Version control on every project, 149 automated tests in my largest one, and READMEs that state each dataset's limits.</p></div>
+      <div class="check learning"><span class="mark"><svg><use href="#i-learn"/></svg></span><h3>dbt and dimensional modelling</h3><p>Learning now through a <a href="https://github.com/yeemre94/dbt_ecommerce" target="_blank" rel="noopener">hands-on dbt project</a>. No professional dbt experience yet, which the role says it will teach.</p></div>
+      <div class="check learning"><span class="mark"><svg><use href="#i-learn"/></svg></span><h3>BigQuery and Airflow</h3><p>Next on my list. My SQL and Python habits carry over.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block gutter" id="toolkit" aria-labelledby="toolkit-h">
+  <div class="inner">
+    <div class="shead">
+      <span class="eyebrow">select distinct tool from my_work</span>
+      <h2 id="toolkit-h">Toolkit</h2>
+    </div>
+    <div class="tool-grid">
+      <div class="tool"><h3>Data &amp; SQL</h3><div class="tags"><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span></div></div>
+      <div class="tool"><h3>Python data work</h3><div class="tags"><span class="tag">Pandas</span><span class="tag">GeoPandas</span><span class="tag">BeautifulSoup</span><span class="tag">Selenium</span><span class="tag">Jupyter</span></div></div>
+      <div class="tool"><h3>BI &amp; reporting</h3><div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span></div></div>
+      <div class="tool"><h3>ML &amp; AI</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">YOLOv8</span><span class="tag">NLTK</span><span class="tag">OpenAI API</span><span class="tag">agents</span></div></div>
+      <div class="tool"><h3>Ways of working</h3><div class="tags"><span class="tag">Git</span><span class="tag">pytest</span><span class="tag">FastAPI</span><span class="tag">clear READMEs</span></div></div>
+      <div class="tool learning-tool"><h3>Learning now</h3><div class="tags"><span class="tag">dbt</span><span class="tag">BigQuery</span><span class="tag">Airflow</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact gutter" id="contact" aria-labelledby="contact-h">
+  <div class="inner">
+    <div class="contact-card">
+      <div>
+        <h2 id="contact-h">Let's talk about your data.</h2>
+        <p>I'm applying for the Analytics Engineer, Protect &amp; Support role in Amsterdam, and I'd be glad to walk you through any of these projects.</p>
+      </div>
+      <div class="contact-actions">
+        <div class="email-row"><code id="email">yunus_emre94@outlook.com</code><button class="copy" id="copy" type="button">Copy</button></div>
+        <a class="btn" href="https://github.com/yeemre94" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>github.com/yeemre94</a>
+      </div>
+    </div>
+    <p class="foot">Built from my GitHub and Tableau Public work · 2026</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Theme toggle
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('theme').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Project filter
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.projects [data-cats]'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var note = document.getElementById('filterNote');
+  note.textContent = 'Showing all ' + cards.length + ' projects.';
+  chips.forEach(function (chip) {
+    var f = chip.dataset.filter;
+    var n = f === 'all' ? cards.length : cards.filter(function (c) { return c.dataset.cats.split(' ').indexOf(f) > -1; }).length;
+    chip.querySelector('.count').textContent = n;
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = f === 'all' || c.dataset.cats.split(' ').indexOf(f) > -1;
+        c.classList.toggle('is-hidden', !ok);
+        if (ok) shown++;
+      });
+      note.textContent = f === 'all' ? 'Showing all ' + shown + ' projects.' :
+        'Showing ' + shown + ' of ' + cards.length + ' projects tagged ' + chip.firstChild.textContent.trim().toLowerCase() + '.';
+    });
+  });
+
+  // Run button in the hero editor
+  var result = document.getElementById('result');
+  var meta = document.getElementById('resultMeta');
+  document.getElementById('run').addEventListener('click', function () {
+    var ms = 120 + Math.floor(Math.random() * 180);
+    meta.innerHTML = '<em>✓ 1 row</em> · ' + ms + ' ms · tests passed: unique, not_null';
+    result.classList.remove('flash'); void result.offsetWidth; result.classList.add('flash');
+  });
+
+  // Copy email
+  var copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', function () {
+    var text = document.getElementById('email').textContent;
+    function done() { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1600); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = 'Selected';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  // Highlight current section in nav
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['projects', 'dashboards', 'fit', 'toolkit', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
